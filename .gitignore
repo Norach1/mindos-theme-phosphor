@@ -1,0 +1,3 @@
+# Release files are copied here by `npm run package` (attached to GitHub releases, not committed)
+release/
+node_modules/

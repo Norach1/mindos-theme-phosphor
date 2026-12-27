@@ -1,0 +1,12 @@
+{
+  "name": "mindos-theme-phosphor",
+  "version": "1.0.0",
+  "description": "Phosphor, a theme for MindOs.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "validate": "node scripts/validate-theme.mjs",
+    "package": "node scripts/validate-theme.mjs --package release",
+    "version": "node scripts/version-bump.mjs && git add manifest.json versions.json"
+  }
+}

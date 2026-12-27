@@ -1,0 +1,21 @@
+name: CI
+
+# Checks the theme the way MindOs and the community registry will, on every
+# push and pull request. No dependencies are installed.
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/validate-theme.mjs

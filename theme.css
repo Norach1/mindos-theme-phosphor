@@ -1,0 +1,163 @@
+/*
+ * Phosphor: a green terminal by night, green-bar printer paper by day.
+ *
+ * Colors come from the documented variables. The rules at the end draw the
+ * screen and the paper; they use class names and data attributes MindOs may
+ * change, and the theme stays readable without them.
+ */
+
+:root[data-scheme='dark'] {
+  color-scheme: dark;
+
+  --base-canvas: #020603;
+  --base-surface: #07120a;
+  --base-panel: #040b06;
+  --base-panel-soft: #0a190e;
+  --base-panel-strong: #112a18;
+  --base-editor: #030904;
+
+  --app-text: #a6f5bb;
+  --muted-text: #62ab78;
+  --app-border: #1d4a2a;
+  --app-accent: #4dff88;
+  --danger: #ff8a70;
+  --success: #4dff88;
+  --warning: #ffd75e;
+
+  --editor-text: #a6f5bb;
+  --editor-muted: #66b07c;
+  --editor-code: #07140a;
+  --editor-code-border: #1d4a2a;
+
+  --code-header: #0a1c0f;
+  --code-gutter: #5b9f70;
+  --code-kw: #4dff88;
+  --code-str: #d6ff8a;
+  --code-num: #ffd75e;
+  --code-comment: #5fa274;
+  --code-fn: #d9ffe4;
+  --code-type: #8dffd2;
+  --code-attr: #b5f79a;
+  --code-punc: #7fc894;
+  --code-var: #c3ffd3;
+  --code-meta: #8dffd2;
+
+  --now-indicator: #ffd75e;
+  --backdrop: rgba(0, 6, 2, 0.72);
+}
+
+:root[data-scheme='light'] {
+  color-scheme: light;
+
+  --base-canvas: #cfdccf;
+  --base-surface: #f2f7f0;
+  --base-panel: #e3ece1;
+  --base-panel-soft: #d6e3d4;
+  --base-panel-strong: #c3d5c1;
+  --base-editor: #fbfdf9;
+
+  --app-text: #14261a;
+  --muted-text: #435847;
+  --app-border: #a9c0a9;
+  --app-accent: #14602f;
+  --danger: #9c2a1a;
+  --success: #14602f;
+  --warning: #6b4a00;
+
+  --editor-text: #14261a;
+  --editor-muted: #465c4b;
+  --editor-code: #edf4ea;
+  --editor-code-border: #b5cab4;
+
+  --code-header: #dce8da;
+  --code-gutter: #4e6352;
+  --code-kw: #14602f;
+  --code-str: #4d5c00;
+  --code-num: #7a4700;
+  --code-comment: #4e6352;
+  --code-fn: #0f4a63;
+  --code-type: #0a5c50;
+  --code-attr: #3b5b12;
+  --code-punc: #3d5242;
+  --code-var: #8f2f22;
+  --code-meta: #0f4a63;
+
+  --now-indicator: #b3341f;
+}
+
+:root[data-scheme] {
+  --radius-scale: 0;
+  --shadow-1: none;
+  --shadow-2: none;
+}
+
+/* The theme's own font, in place of the one chosen in Settings. */
+:root[data-scheme] {
+  font-family: 'Cascadia Mono', 'Cascadia Code', 'Consolas', 'Menlo', monospace;
+}
+
+/* The current row is shown in reverse video. */
+.shell-row[data-active='true'] {
+  background: var(--app-accent);
+}
+
+.shell-row[data-active='true'],
+.shell-row[data-active='true'] :is(svg, .text-muted, .text-app) {
+  color: var(--on-accent);
+}
+
+.shell-section-label::before {
+  content: '> ';
+}
+
+/* A level 1 heading is a reverse-video bar. */
+[data-block-type='heading1'] > div:last-child {
+  padding-inline: 0.4em;
+  background: var(--app-accent);
+  color: var(--on-accent);
+}
+
+[data-block-type='heading2'] > div:last-child,
+[data-block-type='heading3'] > div:last-child {
+  color: var(--app-accent);
+}
+
+[data-inline-tag] {
+  border-style: dashed;
+  background: none;
+}
+
+/* ------------------------------------------------------------- The screen */
+
+:root[data-scheme='dark'] [data-style-id='noteViewer.page'] {
+  text-shadow: 0 0 7px color-mix(in srgb, var(--app-accent) 45%, transparent);
+  background-image: radial-gradient(ellipse at center, color-mix(in srgb, var(--app-accent) 9%, transparent), transparent 75%);
+}
+
+:root[data-scheme='dark'] [data-style-id='noteViewer.page'] [data-block-type='heading1'] > div:last-child {
+  text-shadow: none;
+}
+
+:root[data-scheme='dark'] [data-style-id='noteViewer.page']::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(rgb(0 0 0 / 0.28) 0 1px, transparent 1px 3px);
+}
+
+/* -------------------------------------------------------------- The paper */
+
+/* Green bars that scroll with the text, and the punched strip on the left. */
+:root[data-scheme='light'] [data-style-id='noteViewer.page'] > .note-scroll {
+  background-image:
+    radial-gradient(circle at 14px 14px, var(--base-canvas) 5px, transparent 5.5px),
+    linear-gradient(90deg, var(--base-editor) 27px, var(--app-border) 27px 28px, transparent 28px),
+    repeating-linear-gradient(#e6f1e3 0 28px, transparent 28px 56px);
+  background-size:
+    28px 28px,
+    100% 100%,
+    100% 56px;
+  background-repeat: repeat-y, repeat-y, repeat;
+  background-attachment: local;
+}
